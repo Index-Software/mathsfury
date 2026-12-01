@@ -32,6 +32,9 @@ mathsfury is a C++ mathematics library for 3D graphics targeting PlayStation 3 a
 - `static float32 ASin(float32 f)`
 - `static float32 Abs(float32 a)`
 - `static int32 Abs(int32 a)`
+- `static float32 Floor(float32 f)`
+- `static float32 Ceil(float32 f)`
+- `static float32 Round(float32 f)`
 - `static float32 Min(float32 a, float32 b)`
 - `static int32 Min(int32 a, int32 b)`
 - `static uint32 Min(uint32 a, uint32 b)`

@@ -72,6 +72,21 @@ public:
 		return (a < 0) ? -a : a;
 	}
 
+	static INLINE float32 Floor(float32 f)
+	{
+		return floorf(f);
+	}
+
+	static INLINE float32 Ceil(float32 f)
+	{
+		return ceilf(f);
+	}
+
+	static INLINE float32 Round(float32 f)
+	{
+		return roundf(f);
+	}
+
 	static INLINE float32 Min(float32 a, float32 b)
 	{
 		return fminf(a, b);
