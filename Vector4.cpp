@@ -6,7 +6,6 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "Main.h"
 #include "Maths.h"
 #include "dbg.h"
 
@@ -16,18 +15,6 @@
 #undef bool
 #endif // PLATFORM_PS3
 #endif // SIMD_ENABLED
-
-CVector4::CVector4() : m_X(0.0f), m_Y(0.0f), m_Z(0.0f), m_W(0.0f)
-{
-}
-
-CVector4::CVector4(
-	float32 x,
-	float32 y,
-	float32 z,
-	float32 w) : m_X(x), m_Y(y), m_Z(z), m_W(w)
-{
-}
 
 float32& CVector4::operator[](int32 index)
 {
@@ -41,77 +28,6 @@ const float32& CVector4::operator[](int32 index) const
 	Assert(index >= 0 && index < 4);
 
 	return (&m_X)[index];
-}
-
-CVector4& CVector4::operator=(const CVector4& other)
-{
-	m_X = other.m_X;
-	m_Y = other.m_Y;
-	m_Z = other.m_Z;
-	m_W = other.m_W;
-
-	return *this;
-}
-
-CVector4& CVector4::operator+=(const CVector4& other)
-{
-	m_X += other.m_X;
-	m_Y += other.m_Y;
-	m_Z += other.m_Z;
-	m_W += other.m_W;
-
-	return *this;
-}
-
-CVector4& CVector4::operator-=(const CVector4& other)
-{
-	m_X -= other.m_X;
-	m_Y -= other.m_Y;
-	m_Z -= other.m_Z;
-	m_W -= other.m_W;
-
-	return *this;
-}
-
-CVector4& CVector4::operator*=(const CVector4& other)
-{
-	m_X *= other.m_X;
-	m_Y *= other.m_Y;
-	m_Z *= other.m_Z;
-	m_W *= other.m_W;
-
-	return *this;
-}
-
-CVector4& CVector4::operator*=(float32 scalar)
-{
-	m_X *= scalar;
-	m_Y *= scalar;
-	m_Z *= scalar;
-	m_W *= scalar;
-
-	return *this;
-}
-
-CVector4& CVector4::operator/=(const CVector4& other)
-{
-	m_X /= other.m_X;
-	m_Y /= other.m_Y;
-	m_Z /= other.m_Z;
-	m_W /= other.m_W;
-
-	return *this;
-}
-
-CVector4& CVector4::operator/=(float32 scalar)
-{
-	float32 invScalar = 1.0f / scalar;
-	m_X *= invScalar;
-	m_Y *= invScalar;
-	m_Z *= invScalar;
-	m_W *= invScalar;
-
-	return *this;
 }
 
 CVector4 CVector4::operator+(const CVector4& other) const
@@ -266,17 +182,6 @@ CVector4 CVector4::operator/(float32 scalar) const
 		m_Y * invScalar,
 		m_Z * invScalar,
 		m_W * invScalar);
-}
-
-bool CVector4::operator==(const CVector4& other) const
-{
-	return m_X == other.m_X && m_Y == other.m_Y && m_Z == other.m_Z &&
-		m_W == other.m_W;
-}
-
-bool CVector4::operator!=(const CVector4& other) const
-{
-	return !(*this == other);
 }
 
 float32 CVector4::LengthSq() const

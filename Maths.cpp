@@ -6,7 +6,6 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "Main.h"
 #include "Maths.h"
 #include "dbg.h"
 
@@ -276,19 +275,6 @@ CMatrix4 CMaths::LookAt(
 	result.m_Data[13] = -Dot(u, eye);
 	result.m_Data[14] = Dot(f, eye);
 	result.m_Data[15] = 1.0f;
-
-	return result;
-}
-
-CMatrix4 CMaths::Translate(const CMatrix4& m, const CVector3& v)
-{
-	CMatrix4 result = m;
-	result.m_Data[12] +=
-		m.m_Data[0] * v.m_X + m.m_Data[4] * v.m_Y + m.m_Data[8] * v.m_Z;
-	result.m_Data[13] +=
-		m.m_Data[1] * v.m_X + m.m_Data[5] * v.m_Y + m.m_Data[9] * v.m_Z;
-	result.m_Data[14] +=
-		m.m_Data[2] * v.m_X + m.m_Data[6] * v.m_Y + m.m_Data[10] * v.m_Z;
 
 	return result;
 }

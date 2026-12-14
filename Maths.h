@@ -170,7 +170,20 @@ public:
 		const CVector3& eye,
 		const CVector3& target,
 		const CVector3& up);
-	static CMatrix4 Translate(const CMatrix4& m, const CVector3& v);
+
+	static CMatrix4 Translate(const CMatrix4& m, const CVector3& v)
+	{
+		CMatrix4 result = m;
+		result.m_Data[12] +=
+			m.m_Data[0] * v.m_X + m.m_Data[4] * v.m_Y + m.m_Data[8] * v.m_Z;
+		result.m_Data[13] +=
+			m.m_Data[1] * v.m_X + m.m_Data[5] * v.m_Y + m.m_Data[9] * v.m_Z;
+		result.m_Data[14] +=
+			m.m_Data[2] * v.m_X + m.m_Data[6] * v.m_Y + m.m_Data[10] * v.m_Z;
+
+		return result;
+	}
+
 	static CMatrix4 Rotate(
 		const CMatrix4& m,
 		float32 angleDeg,

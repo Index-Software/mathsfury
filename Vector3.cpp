@@ -6,7 +6,6 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "Main.h"
 #include "Maths.h"
 #include "dbg.h"
 
@@ -16,14 +15,6 @@
 #undef bool
 #endif // PLATFORM_PS3
 #endif // SIMD_ENABLED
-
-CVector3::CVector3() : m_X(0.0f), m_Y(0.0f), m_Z(0.0f)
-{
-}
-
-CVector3::CVector3(float32 x, float32 y, float32 z) : m_X(x), m_Y(y), m_Z(z)
-{
-}
 
 float32& CVector3::operator[](int32 index)
 {
@@ -37,70 +28,6 @@ const float32& CVector3::operator[](int32 index) const
 	Assert(index >= 0 && index < 3);
 
 	return (&m_X)[index];
-}
-
-CVector3& CVector3::operator=(const CVector3& other)
-{
-	m_X = other.m_X;
-	m_Y = other.m_Y;
-	m_Z = other.m_Z;
-
-	return *this;
-}
-
-CVector3& CVector3::operator+=(const CVector3& other)
-{
-	m_X += other.m_X;
-	m_Y += other.m_Y;
-	m_Z += other.m_Z;
-
-	return *this;
-}
-
-CVector3& CVector3::operator-=(const CVector3& other)
-{
-	m_X -= other.m_X;
-	m_Y -= other.m_Y;
-	m_Z -= other.m_Z;
-
-	return *this;
-}
-
-CVector3& CVector3::operator*=(const CVector3& other)
-{
-	m_X *= other.m_X;
-	m_Y *= other.m_Y;
-	m_Z *= other.m_Z;
-
-	return *this;
-}
-
-CVector3& CVector3::operator*=(float32 scalar)
-{
-	m_X *= scalar;
-	m_Y *= scalar;
-	m_Z *= scalar;
-
-	return *this;
-}
-
-CVector3& CVector3::operator/=(const CVector3& other)
-{
-	m_X /= other.m_X;
-	m_Y /= other.m_Y;
-	m_Z /= other.m_Z;
-
-	return *this;
-}
-
-CVector3& CVector3::operator/=(float32 scalar)
-{
-	float32 invScalar = 1.0f / scalar;
-	m_X *= invScalar;
-	m_Y *= invScalar;
-	m_Z *= invScalar;
-
-	return *this;
 }
 
 CVector3 CVector3::operator+(const CVector3& other) const
@@ -237,24 +164,9 @@ CVector3 CVector3::operator/(float32 scalar) const
 	return CVector3(m_X * invScalar, m_Y * invScalar, m_Z * invScalar);
 }
 
-bool CVector3::operator==(const CVector3& other) const
-{
-	return m_X == other.m_X && m_Y == other.m_Y && m_Z == other.m_Z;
-}
-
-bool CVector3::operator!=(const CVector3& other) const
-{
-	return !(*this == other);
-}
-
 float32 CVector3::LengthXY() const
 {
 	return CMaths::Sqrt(m_X * m_X + m_Y * m_Y);
-}
-
-float32 CVector3::LengthSq() const
-{
-	return m_X * m_X + m_Y * m_Y + m_Z * m_Z;
 }
 
 float32 CVector3::Length() const
@@ -331,12 +243,4 @@ float32 CVector3::Dot(const CVector3& other) const
 #endif // PLATFORM_PS3
 #endif // SIMD_ENABLED
 	return m_X * other.m_X + m_Y * other.m_Y + m_Z * other.m_Z;
-}
-
-CVector3 CVector3::Cross(const CVector3& other) const
-{
-	return CVector3(
-		m_Y * other.m_Z - m_Z * other.m_Y,
-		m_Z * other.m_X - m_X * other.m_Z,
-		m_X * other.m_Y - m_Y * other.m_X);
 }
