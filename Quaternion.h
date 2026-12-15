@@ -41,10 +41,14 @@ public:
 	CQuaternion operator*(const CQuaternion& other) const
 	{
 		return CQuaternion(
-			m_W * other.m_X + m_X * other.m_W + m_Y * other.m_Z - m_Z * other.m_Y,
-			m_W * other.m_Y - m_X * other.m_Z + m_Y * other.m_W + m_Z * other.m_X,
-			m_W * other.m_Z + m_X * other.m_Y - m_Y * other.m_X + m_Z * other.m_W,
-			m_W * other.m_W - m_X * other.m_X - m_Y * other.m_Y - m_Z * other.m_Z);
+			m_W * other.m_X + m_X * other.m_W +
+				m_Y * other.m_Z - m_Z * other.m_Y,
+			m_W * other.m_Y - m_X * other.m_Z +
+				m_Y * other.m_W + m_Z * other.m_X,
+			m_W * other.m_Z + m_X * other.m_Y -
+				m_Y * other.m_X + m_Z * other.m_W,
+			m_W * other.m_W - m_X * other.m_X -
+				m_Y * other.m_Y - m_Z * other.m_Z);
 	}
 
 	CMatrix4 ToMatrix() const;

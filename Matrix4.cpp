@@ -7,15 +7,16 @@
 //===----------------------------------------------------------------------===//
 
 #include "Maths.h"
+#include "Matrix4.h"
 #include "dbg.h"
 
 #ifdef SIMD_ENABLED
 #ifdef PLATFORM_PS3
 #include <altivec.h>
 #undef bool
-#else // !PLATFORM_PS3
+#else // PLATFORM_PS3
 #include <simde/x86/sse.h>
-#endif // PLATFORM_PS3
+#endif // !PLATFORM_PS3
 #endif // SIMD_ENABLED
 
 CMatrix4 CMatrix4::operator*(const CMatrix4& other) const

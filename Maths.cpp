@@ -12,9 +12,9 @@
 #ifdef SIMD_ENABLED
 #ifdef PLATFORM_PS3
 #include <altivec.h>
-#else // !PLATFORM_PS3
+#else // PLATFORM_PS3
 #include <simde/x86/sse.h>
-#endif // PLATFORM_PS3
+#endif // !PLATFORM_PS3
 #endif // SIMD_ENABLED
 
 const float32 CMaths::PI = 3.14159265358979323846f;
@@ -112,7 +112,9 @@ CVector3 CMaths::Cross(const CVector3& a, const CVector3& b)
 		va,
 		SIMDE_MM_SHUFFLE(3, 0, 2, 1));
 	simde__m128 bzxy = simde_mm_shuffle_ps(
-		vb, vb, SIMDE_MM_SHUFFLE(3, 1, 0, 2));
+		vb,
+		vb,
+		SIMDE_MM_SHUFFLE(3, 1, 0, 2));
 	simde__m128 azxy = simde_mm_shuffle_ps(
 		va,
 		va,

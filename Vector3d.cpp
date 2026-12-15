@@ -6,7 +6,7 @@
 //
 //===----------------------------------------------------------------------===//
 
-#include "Maths.h"
+#include "Vector3d.h"
 #include "dbg.h"
 
 float64& CVector3d::operator[](int32 index)

@@ -7,6 +7,7 @@
 //===----------------------------------------------------------------------===//
 
 #include "Maths.h"
+#include "Vector4.h"
 #include "dbg.h"
 
 #ifdef SIMD_ENABLED
