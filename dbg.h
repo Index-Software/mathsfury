@@ -6,8 +6,8 @@
 //
 //===----------------------------------------------------------------------===//
 
-#ifndef DBG_H
-#define DBG_H
+#ifndef MATHSFURY_DBG_H
+#define MATHSFURY_DBG_H
 
 #pragma once
 
@@ -67,8 +67,4 @@
 	#define DebugMsg(...) do { } while (0)
 #endif // NDEBUG
 
-// Pointer validation
-#define IsValidPtr(p) ((p) != GCMGL_NULL)
-#define ValidatePtr(p) AssertMsg(IsValidPtr(p), "Invalid pointer: " #p)
-
-#endif // DBG_H
+#endif // MATHSFURY_DBG_H
